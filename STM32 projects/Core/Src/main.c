@@ -53,6 +53,7 @@ ADC_HandleTypeDef hadc1;
 I2C_HandleTypeDef hi2c1;
 
 SPI_HandleTypeDef hspi2;
+SPI_HandleTypeDef hspi3;
 
 TIM_HandleTypeDef htim1;
 
@@ -72,6 +73,7 @@ static void MX_TIM1_Init(void);
 static void MX_USART2_UART_Init(void);
 static void MX_USART3_Init(void);
 static void MX_SPI2_Init(void);
+static void MX_SPI3_Init(void);
 /* USER CODE BEGIN PFP */
 uint8_t MCP3551_ReadData(SPI_HandleTypeDef *hspi, uint32_t *raw_data)
 {
@@ -96,6 +98,40 @@ uint8_t MCP3551_ReadData(SPI_HandleTypeDef *hspi, uint32_t *raw_data)
     
     return 0;
 }
+
+uint8_t ADS1232_ReadData(SPI_HandleTypeDef *hspi, int32_t *raw_data)
+{
+    uint8_t tx_buffer[3] = {0xFF, 0xFF, 0xFF};
+    uint8_t rx_buffer[3] = {0};
+    uint32_t timeout = HAL_GetTick() + 200;
+
+    // Ожидание готовности данных: DRDY/DOUT падает в 0, когда данные готовы
+    while (HAL_GPIO_ReadPin(GPIOC, GPIO_PIN_11) == GPIO_PIN_SET)
+    {
+        if (HAL_GetTick() > timeout)
+        {
+            return 1; // Таймаут ожидания DRDY
+        }
+    }
+
+    HAL_SPI_TransmitReceive(hspi, tx_buffer, rx_buffer, 3, HAL_MAX_DELAY);
+
+    // Сборка 24-битного значения (MSB first)
+    uint32_t raw24 = ((uint32_t)rx_buffer[0] << 16) |
+                     ((uint32_t)rx_buffer[1] << 8)  |
+                     (uint32_t)rx_buffer[2];
+
+    // Знаковое расширение до int32_t (ADS1232 — знаковый АЦП)
+    int32_t signed_val;
+    if (raw24 & 0x800000)
+        signed_val = (int32_t)(raw24 | 0xFF000000);
+    else
+        signed_val = (int32_t)raw24;
+
+    *raw_data = signed_val;
+
+    return 0;
+}
 /* USER CODE END PFP */
 
 /* Private user code ---------------------------------------------------------*/
@@ -104,9 +140,11 @@ uint8_t n=0;
 uint8_t d=200;
 uint8_t i=7;
 
-
 uint32_t raw_data = 0;
 uint8_t status = 0;
+
+int32_t raw;
+float voltage;
 
 // Глобальные переменные
 uint8_t rx_byte;
@@ -120,7 +158,6 @@ uint8_t cmd = 0;  // на самом деле 10-й байт, индекс 9
 uint32_t adc_value=0;
 
 //send UART2 PROTOTYPE FUNCTION
-
 
 //*****************************
   void UART2_SendByte(uint8_t data) {
@@ -139,7 +176,8 @@ int putchar(int ch) {
 
 
 //*****************************
-void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)
+//СТАРЫЫЙ где просто EC
+/*void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)
 {
     if (huart->Instance == USART2)
     {
@@ -197,8 +235,83 @@ void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)
         }
     }
 }
-
+*/
 //*****************************
+
+//новый с pH
+
+void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)
+{
+    if (huart->Instance == USART2)
+    {
+        if (rx_state == 0)
+        {
+            if (rx_byte == 0x0F)
+            {
+                rx_state = 1;
+                rx_count = 0;
+                HAL_GPIO_TogglePin(GPIOE, GPIO_PIN_13);
+            }
+            HAL_UART_Receive_IT(&huart2, &rx_byte, 1);
+        }
+        else if (rx_state == 1)
+        {
+            if (rx_count < 10)
+            {
+                rx_buffer[rx_count++] = rx_byte;
+                HAL_UART_Receive_IT(&huart2, &rx_byte, 1);
+            }
+
+            if (rx_count == 10)
+            {
+                // ---- Парсинг запроса (little-endian) ----
+                freq = (uint32_t)rx_buffer[0]
+                     | ((uint32_t)rx_buffer[1] << 8)
+                     | ((uint32_t)rx_buffer[2] << 16)
+                     | ((uint32_t)rx_buffer[3] << 24);
+                duty = (uint32_t)rx_buffer[4]
+                     | ((uint32_t)rx_buffer[5] << 8)
+                     | ((uint32_t)rx_buffer[6] << 16)
+                     | ((uint32_t)rx_buffer[7] << 24);
+                samples = rx_buffer[8];
+                cmd     = rx_buffer[9];
+
+                // SetPWM(freq, duty);
+
+                // ---- Формирование ответа: 0xF0 | result | raw | voltage | status ----
+                uint8_t response[14];
+                response[0] = 0xF0;
+
+                uint32_t result = adc_value;
+                response[1] = result & 0xFF;
+                response[2] = (result >> 8) & 0xFF;
+                response[3] = (result >> 16) & 0xFF;
+                response[4] = (result >> 24) & 0xFF;
+
+                int32_t r = raw;
+                response[5] = (uint8_t)(r & 0xFF);
+                response[6] = (uint8_t)((r >> 8) & 0xFF);
+                response[7] = (uint8_t)((r >> 16) & 0xFF);
+                response[8] = (uint8_t)((r >> 24) & 0xFF);
+
+                union { float f; uint32_t u; } v;
+                v.f = voltage;
+                response[9]  = (uint8_t)(v.u & 0xFF);
+                response[10] = (uint8_t)((v.u >> 8) & 0xFF);
+                response[11] = (uint8_t)((v.u >> 16) & 0xFF);
+                response[12] = (uint8_t)((v.u >> 24) & 0xFF);
+
+                response[13] = 0x01;
+
+                HAL_UART_Transmit(&huart2, response, 14, 100);
+
+                rx_state = 0;
+                rx_count = 0;                     // явный сброс — читаемость
+                HAL_UART_Receive_IT(&huart2, &rx_byte, 1);
+            }
+        }
+    }
+}
 /* USER CODE END 0 */
 
 /**
@@ -235,6 +348,7 @@ int main(void)
   MX_USART2_UART_Init();
   MX_USART3_Init();
   MX_SPI2_Init();
+  MX_SPI3_Init();
   /* USER CODE BEGIN 2 */
   HAL_GPIO_WritePin(GPIOE, GPIO_PIN_13, GPIO_PIN_SET);
   HAL_TIM_PWM_Start(&htim1, TIM_CHANNEL_1);
@@ -247,7 +361,11 @@ int main(void)
   uint8_t rx_buffer[4] = {0};
   HAL_SPI_TransmitReceive(&hspi2, tx_buffer, rx_buffer, 4, HAL_MAX_DELAY);
   MCP3551_CS_HIGH();
-  HAL_Delay(100);
+  
+  ADS1232_CS_LOW();
+  HAL_Delay(10);
+  ADS1232_CS_HIGH();
+  HAL_Delay(10);
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -257,6 +375,12 @@ int main(void)
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
+    if (ADS1232_ReadData(&hspi3, &raw) == 0)
+    {
+        voltage = (float)raw * 5.0f / 8388608.0f;   // VREF=5V, Gain=1
+    }
+    HAL_Delay(100);
+
     for (n=1;n<=samples;n++)
     {
     TIM1->ARR=freq;
@@ -267,6 +391,8 @@ int main(void)
     HAL_Delay(d);
     }
   }
+  
+  
   /* USER CODE END 3 */
 }
 
@@ -437,6 +563,44 @@ static void MX_SPI2_Init(void)
   /* USER CODE BEGIN SPI2_Init 2 */
 
   /* USER CODE END SPI2_Init 2 */
+
+}
+
+/**
+  * @brief SPI3 Initialization Function
+  * @param None
+  * @retval None
+  */
+static void MX_SPI3_Init(void)
+{
+
+  /* USER CODE BEGIN SPI3_Init 0 */
+
+  /* USER CODE END SPI3_Init 0 */
+
+  /* USER CODE BEGIN SPI3_Init 1 */
+
+  /* USER CODE END SPI3_Init 1 */
+  /* SPI3 parameter configuration*/
+  hspi3.Instance = SPI3;
+  hspi3.Init.Mode = SPI_MODE_MASTER;
+  hspi3.Init.Direction = SPI_DIRECTION_2LINES;
+  hspi3.Init.DataSize = SPI_DATASIZE_8BIT;
+  hspi3.Init.CLKPolarity = SPI_POLARITY_LOW;
+  hspi3.Init.CLKPhase = SPI_PHASE_1EDGE;
+  hspi3.Init.NSS = SPI_NSS_SOFT;
+  hspi3.Init.BaudRatePrescaler = SPI_BAUDRATEPRESCALER_16;
+  hspi3.Init.FirstBit = SPI_FIRSTBIT_MSB;
+  hspi3.Init.TIMode = SPI_TIMODE_DISABLE;
+  hspi3.Init.CRCCalculation = SPI_CRCCALCULATION_DISABLE;
+  hspi3.Init.CRCPolynomial = 10;
+  if (HAL_SPI_Init(&hspi3) != HAL_OK)
+  {
+    Error_Handler();
+  }
+  /* USER CODE BEGIN SPI3_Init 2 */
+
+  /* USER CODE END SPI3_Init 2 */
 
 }
 

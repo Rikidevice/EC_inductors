@@ -6,13 +6,15 @@
 
 "-p" 
 
-"C:\Program Files\IAR Systems\Embedded Workbench 9.1\arm\CONFIG\debugger\ST\STM32F407VE.ddf" 
+"C:\Program Files\IAR Systems\Embedded Workbench 9.1\arm\CONFIG\debugger\GigaDevice\GD32F407xE.ddf" 
 
 "--drv_verify_download" 
 
 "--semihosting" 
 
-"--device=STM32F407VE" 
+"--device=GD32F407xE" 
+
+"--drv_interface=SWD" 
 
 "--stlink_reset_strategy=0,2" 
 

@@ -62,7 +62,7 @@
         </option>
         <option>
           <name>RTDescription</name>
-          <state>Use the full configuration of the C/C++ runtime library. Full locale interface, C locale, file descriptor support, multibytes in printf and scanf, and hex floats in strtod.</state>
+          <state>A complete configuration of the C/C++14 runtime library. Full locale interface, C locale, file descriptor support, multibytes in printf and scanf, and hex floats in strtod.</state>
         </option>
         <option>
           <name>OGProductVersion</name>
@@ -74,7 +74,7 @@
         </option>
         <option>
           <name>OGChipSelectEditMenu</name>
-          <state>STM32F407VE	ST STM32F407VE</state>
+          <state>GD32F407xE	GigaDevice GD32F407xE</state>
         </option>
         <option>
           <name>GenLowLevelInterface</name>
@@ -120,7 +120,7 @@
         </option>
         <option>
           <name>GFPUDeviceSlave</name>
-          <state>STM32F407VE	ST STM32F407VE</state>
+          <state>GD32F407xE	GigaDevice GD32F407xE</state>
         </option>
         <option>
           <name>FPU2</name>
