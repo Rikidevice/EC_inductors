@@ -5382,7 +5382,7 @@
 		(end 283.21 122.682)
 		(stroke
 			(width 0)
-			(type default)
+			(type dash)
 		)
 		(fill
 			(type none)
@@ -5442,7 +5442,7 @@
 		(end 186.436 115.57)
 		(stroke
 			(width 0)
-			(type default)
+			(type dash)
 		)
 		(fill
 			(type none)
@@ -5454,7 +5454,7 @@
 		(end 262.128 122.682)
 		(stroke
 			(width 0)
-			(type default)
+			(type dash)
 		)
 		(fill
 			(type none)
