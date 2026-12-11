@@ -4093,6 +4093,16 @@
 	)
 	(wire
 		(pts
+			(xy 115.57 139.7) (xy 118.11 139.7)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1b52ed05-abde-44b5-996c-0be78488e364")
+	)
+	(wire
+		(pts
 			(xy 120.65 137.16) (xy 129.54 137.16)
 		)
 		(stroke
@@ -4180,6 +4190,16 @@
 			(type default)
 		)
 		(uuid "303a707d-29af-4f40-a53f-52e318d60a3a")
+	)
+	(wire
+		(pts
+			(xy 125.73 139.7) (xy 129.54 139.7)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "30ea306b-1245-41f1-8c62-119dcae490dc")
 	)
 	(wire
 		(pts
@@ -4840,16 +4860,6 @@
 			(type default)
 		)
 		(uuid "9db1a96a-9d02-4eb3-a960-f25e3bf68cd8")
-	)
-	(wire
-		(pts
-			(xy 120.65 139.7) (xy 129.54 139.7)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9e69d7ed-0066-42ae-a545-5e1c93624216")
 	)
 	(wire
 		(pts
@@ -6635,7 +6645,7 @@
 	)
 	(global_label "+3.3 VDDA"
 		(shape input)
-		(at 120.65 139.7 180)
+		(at 115.57 139.7 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -6645,7 +6655,7 @@
 		)
 		(uuid "e50d1ebe-3866-4835-83a6-9ee4ac95a6f1")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 107.3838 139.7 0)
+			(at 102.3038 139.7 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8460,6 +8470,86 @@
 			(project "PWR_MOD"
 				(path "/5bf94047-184f-4ec2-a455-484a1cda2e3b"
 					(reference "R55")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 121.92 139.7 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "8fd74e27-68a8-47bd-bc47-cda49ee84604")
+		(property "Reference" "R111"
+			(at 121.92 133.35 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "0"
+			(at 121.92 139.7 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
+			(at 121.92 141.478 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 121.92 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 121.92 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "627382c1-bc48-439d-bd75-f69688c652f4")
+		)
+		(pin "2"
+			(uuid "7a8a360f-3765-424e-ac87-081587c1ad64")
+		)
+		(instances
+			(project "PWR_MOD"
+				(path "/5bf94047-184f-4ec2-a455-484a1cda2e3b"
+					(reference "R111")
 					(unit 1)
 				)
 			)

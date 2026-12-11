@@ -72,34 +72,6 @@
       "diff_pair_dimensions": [],
       "drc_exclusions": [
         [
-          "clearance|143220000|138400000|79cd5fc0-acfe-4ea6-a490-d4b6742cb8e2|7eefab7e-9601-4e03-a120-02e7b419cbd1",
-          ""
-        ],
-        [
-          "clearance|146232500|137200000|a1fb64ef-b888-4d2c-9e47-a6f30bff98f9|36bbd14d-6cbf-4b82-9240-2f09a7800187",
-          ""
-        ],
-        [
-          "clearance|92887500|124600000|5ff56d1e-aa0d-41fa-b64e-632ad9c6583c|8e9526a3-ca13-47e6-aa66-e9fc5e0dfed4",
-          ""
-        ],
-        [
-          "clearance|93267500|126600000|4a878eed-b9b7-4ffe-b54a-df37cd416927|fa6a730e-f352-4255-a8c1-2d90379377c2",
-          ""
-        ],
-        [
-          "clearance|95352500|125400000|164c5fce-e135-4f2e-b4f1-550504a9e0a4|6ac9fc8f-e35d-4752-afb9-f5acc3e4e06b",
-          ""
-        ],
-        [
-          "clearance|95732500|124400000|ec62864c-7dbe-4d81-95bd-b691d84f2c1a|4ca36789-809f-42f5-9268-b6fd8978859f",
-          ""
-        ],
-        [
-          "clearance|95732500|126400000|b2cc6f1b-1f04-4a5b-b3d2-b896b370573d|60eee176-cc80-4b7a-9f02-57037ad45b50",
-          ""
-        ],
-        [
           "hole_clearance|193000000|55580000|6495bb12-b07c-41ff-b3ad-24bd3f2f53c4|11b23a67-db14-49b6-9cc9-74bbab4a9d6b",
           ""
         ],
@@ -789,7 +761,7 @@
         "uuid": "36c4ce45-906a-47f8-8f3a-15d713e8932a"
       }
     ],
-    "used_designators": "L1-3,D1-6,D8-11,nRST_STM32,#PWR1-17,PWR_DC1,C1-32,C34-60,R1-109,J1-7,J11,BAT1,U1-22,Y1-2,18b20,DD1,DHT22,pH1,SSD1306,EN_ESP32,Q1-7,RST_ESP32,DC::DC1,GAIN1-2,A1-2",
+    "used_designators": "L1-3,D1-6,D8-11,nRST_STM32,#PWR1-17,PWR_DC1,C1-32,C34-60,R1-111,J1-9,J11,BAT1,U1-22,Y1-2,18b20,DD1,DHT22,pH1,SSD1306,EN_ESP32,Q1-7,RST_ESP32,DC::DC1,GAIN1-2,A1-2",
     "variants": []
   },
   "sheets": [
