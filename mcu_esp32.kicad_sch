@@ -3777,6 +3777,16 @@
 		)
 		(uuid "d60bf390-e05c-4d67-87c0-4f68d9982b18")
 	)
+	(text "GPIO6 RST (GND)\nwaveshare\n"
+		(exclude_from_sim no)
+		(at 127.254 120.65 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "fd52568d-5854-4288-b2f8-8a4566da4ddd")
+	)
 	(junction
 		(at 250.19 96.52)
 		(diameter 0)

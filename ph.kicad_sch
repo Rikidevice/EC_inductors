@@ -3091,6 +3091,18 @@
 		)
 	)
 	(rectangle
+		(start 203.835 71.755)
+		(end 219.71 76.2)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "390998ef-fdaa-4b6f-8275-66cc64b19e3c")
+	)
+	(rectangle
 		(start 12.7 13.335)
 		(end 283.845 86.36)
 		(stroke
@@ -3114,6 +3126,18 @@
 		)
 		(uuid "b334a73a-2690-417e-b3f3-dd1f43e81fd9")
 	)
+	(rectangle
+		(start 203.2 67.945)
+		(end 220.345 76.835)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "d3a51058-1b00-4df2-9dbc-dc503dabdcf1")
+	)
 	(text "DRV8825"
 		(exclude_from_sim no)
 		(at 17.78 156.464 0)
@@ -3123,6 +3147,36 @@
 			)
 		)
 		(uuid "08594b11-f8f1-4dde-8b63-95c450988b6b")
+	)
+	(text "1-5k*"
+		(exclude_from_sim no)
+		(at 207.772 75.184 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "2c5dccad-45aa-4e06-857e-bb501738a93c")
+	)
+	(text "OLD"
+		(exclude_from_sim no)
+		(at 211.836 73.152 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "650220e7-cdb0-4576-af2f-aa9023b4709c")
+	)
+	(text "2.2k"
+		(exclude_from_sim no)
+		(at 216.408 74.93 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "924dc4e4-94fc-4f75-a429-01ca614afb51")
 	)
 	(text "pH"
 		(exclude_from_sim no)
@@ -7324,8 +7378,8 @@
 				)
 			)
 		)
-		(property "Value" "1-5k*"
-			(at 207.264 72.39 90)
+		(property "Value" "0"
+			(at 207.01 69.85 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9206,7 +9260,7 @@
 				)
 			)
 		)
-		(property "Value" "2.2k"
+		(property "Value" "1k"
 			(at 215.9 69.85 90)
 			(show_name no)
 			(do_not_autoplace no)
