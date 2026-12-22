@@ -6,14 +6,14 @@ SETTINGS_FILE = "settings.json"
 
 DEFAULTS = {
     "wifi": {
-        "ssid": "test",
-        "pass": "1234",
+        "ssid": "admin",
+        "pass": "12345678",
     },
     "mqtt": {
         "host": "0.0.0.0",
         "port": 1883,
-        "user": "test",
-        "pass": "1234",
+        "user": "user",
+        "pass": "12345678",
         "client_id": "esp32s3_ec",
         "topic_prefix": "ec/data",
     },

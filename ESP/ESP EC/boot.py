@@ -15,15 +15,15 @@ calib_last_check = time.ticks_ms()
 CALIB_RECHECK_MS = 300000
 T0 = time.ticks_ms()
 
-RECONNECT_MS = 30 * 60 * 1000          # 30 min
+RECONNECT_MS = 30 * 60 * 1000          # 30 минут
 reconnect_last = time.ticks_ms()
 
-SETTINGS_RECHECK_MS = 5 * 60 * 1000     # 5 min
+SETTINGS_RECHECK_MS = 5 * 60 * 1000     # 5 минут
 settings_last_check = time.ticks_ms()
 
 gc.collect()
 
-# --- hardware watchdog timer: triggers a reset if the loop fails to reach `feed()` within 30 seconds ---
+# --- аппаратный watchdog: сброс, если цикл не дошёл до feed() за 30 секунд ---
 try:
     wdt = machine.WDT(timeout=30000)
     print("[wdt] enabled, 30s")
@@ -43,7 +43,7 @@ while True:
     freq_ind = 1200000
     ec_val = 0.0; tds_val = 0.0
 
-    # ---- every 5 minutes: have the network/MQTT settings changed? ----
+    # ---- раз в 5 минут: не изменились ли настройки сети/MQTT? ----
     if time.ticks_diff(time.ticks_ms(), settings_last_check) > SETTINGS_RECHECK_MS:
         settings_last_check = time.ticks_ms()
         try:
@@ -51,7 +51,7 @@ while True:
         except Exception as e:
             print("[net] settings recheck error:", e)
 
-    # ---- every 5 minutes: have the network/MQTT settings changed? ----
+    # ---- раз в 30 минут: проверить Wi-Fi и MQTT ----
     if time.ticks_diff(time.ticks_ms(), reconnect_last) > RECONNECT_MS:
         reconnect_last = time.ticks_ms()
         print("[net] periodic check: wifi/mqtt")
@@ -79,31 +79,31 @@ while True:
         except Exception as e:
             print("[net] reconnect error:", e)
 
-    # ---- we periodically re-read the calibration ----
+    # ---- периодически перечитываем калибровку ----
     if time.ticks_diff(time.ticks_ms(), calib_last_check) > CALIB_RECHECK_MS:
         try: calib = load_calib()
         except Exception as e: print("calib recheck error:", e)
         calib_last_check = time.ticks_ms()
 
-    # ---- accelerometer ----
+    # ---- акселерометр ----
     try:
         ax, ay, az = read_accel()
-    except Exception:
+    except Exception as e:
         az = 0.0
-
     # ---- DS18B20 ----
     try:
         ds.convert_temp(); time.sleep_ms(750)
         temp = ds.read_temp(roms[0])
-    except Exception:
+    except Exception as e:
+        print("[18b20] error:", e)
         temp = 200
-
     # ---- DHT22 ----
     try:
         sensor_dht22.measure()
         tempDHT22 = sensor_dht22.temperature()
         humDHT22  = sensor_dht22.humidity()
-    except Exception:
+    except Exception as e:
+        print("[DHT22] error:", e)
         tempDHT22 = 200; humDHT22 = 200
 
     # ---- STM32 ----
@@ -143,7 +143,7 @@ while True:
 
     ec_val = EC; tds_val = TDS
 
-    # ---- display ----
+    # ---- дисплей ----
     display.text(font, "s.T: %.1f C   " % temp, 10, 20, TEXT_COLOR, BG_COLOR)
     display.text(font, "DHT22.T:   %.1f C   " % tempDHT22, 10, 35, st7789.CYAN, BG_COLOR)
     display.text(font, "DHT22.Hum: %.1f %%   " % humDHT22, 10, 50, st7789.GREEN, BG_COLOR)
@@ -151,13 +151,33 @@ while True:
     display.text(font, "pH_voltage: %.4f   " % ph_val, 10, 80, st7789.WHITE, BG_COLOR)
     display.text(font, "pH_ADC: %.0f   " % ph_raw, 10, 95, st7789.WHITE, BG_COLOR)
     display.text(font, "pH: %.4f   " % ph, 10, 110, st7789.GREEN, BG_COLOR)
+    
+    if sta.isconnected():
+        ip_str = sta.ifconfig()[0]
+        display.text(font, "IP:%s" % ip_str, 10, 130, st7789.CYAN, BG_COLOR)
+        display.text(font, "PORT:8080", 10, 140, st7789.CYAN, BG_COLOR)
+        display.text(font, "For the settings,", 10, 150, st7789.CYAN, BG_COLOR)
+        display.text(font, "need to:", 10, 160, st7789.CYAN, BG_COLOR)
+        display.text(font, "sign in in", 10, 170, st7789.CYAN, BG_COLOR)
+        display.text(font, "the browser", 10, 180, st7789.CYAN, BG_COLOR)
+        display.text(font, "set up MQTT", 10, 190, st7789.CYAN, BG_COLOR)
+        display.text(font, "and calibration", 10, 200, st7789.CYAN, BG_COLOR)
+        display.text(font, "MQTT: %s     " % (hw_setup.mqtt_client is not None), 10, 220,
+             st7789.GREEN if (hw_setup.mqtt_client is not None) else st7789.RED, BG_COLOR)
+    else:
+        display.text(font, "IP: no wifi", 10, 130, st7789.RED, BG_COLOR)
+        display.text(font, "IP: Please create an ", 10, 150, st7789.RED, BG_COLOR)
+        display.text(font, "access point", 10, 170, st7789.RED, BG_COLOR)
+        display.text(font, "SSID: admin", 10, 190, st7789.RED, BG_COLOR)
+        display.text(font, "pass: 12345678", 10, 210, st7789.RED, BG_COLOR)
+        display.text(font, "Then rst the device", 10, 230, st7789.RED, BG_COLOR)
 
     # ---- MQTT ----
     mqtt_publish_values(freq_ind, res_val, temp, tempDHT22, humDHT22,
                         tds_val, ec_val, ip_addr, ph_raw, ph_val, ph)
     print(temp, tempDHT22, humDHT22, ph_val, ph_raw, res_val, EC, ph)
-
-    # ---- delivering "live" values to the web page ----
+        
+    # ---- отдаём «живые» значения в веб-страницу ----
     web.STATE.update({
         "temp_ds": temp, "temp_dht": tempDHT22, "hum_dht": humDHT22,
         "ph_adc": ph_raw, "ph_v": ph_val, "ph": ph,
@@ -167,7 +187,7 @@ while True:
         "ts": time.time() if hasattr(time, "time") else 0,
     })
 
-    # ---- antifreeze button ----
+    # ---- кнопка анти-фриз ----
     if button.value() == 0:
         break
     else:
