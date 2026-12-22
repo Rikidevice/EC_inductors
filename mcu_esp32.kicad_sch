@@ -3717,6 +3717,16 @@
 		)
 		(uuid "101db531-498e-45ec-9905-e110e8864bc6")
 	)
+	(text "Be sure to install a 220 µF, 10 V polarized capacitor between the 3.3 V and GND pins \non the module—placing it directly at the solder points for these pins. \nOtherwise, the connection to the Wi-Fi network will be intermittent."
+		(exclude_from_sim no)
+		(at 146.05 155.956 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "47a9649f-e636-471b-9242-cb6e2865da94")
+	)
 	(text "Digit sensors"
 		(exclude_from_sim no)
 		(at 275.844 107.188 0)
