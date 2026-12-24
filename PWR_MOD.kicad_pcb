@@ -6765,7 +6765,7 @@
 			)
 		)
 		(property ki_fp_filters "SOIC*3.9x4.9mm*P1.27mm*")
-		(path "/2f630626-68d4-406a-8f2e-f0b4a9fef109")
+		(path "/5be642df-a567-4aaf-ad8f-c9db84604873")
 		(sheetname "/pH/")
 		(sheetfile "ph.kicad_sch")
 		(units
@@ -21491,8 +21491,8 @@
 			(drill 1.2)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "unconnected-(DD1-Pad5)")
-			(pintype "input+no_connect")
+			(net "RSRV_0")
+			(pintype "input")
 			(uuid "2e295a3f-a9c0-4d7c-ad89-35f5f1d798d0")
 		)
 		(pad "6" thru_hole custom
@@ -21557,8 +21557,8 @@
 			(drill 1.2)
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
-			(net "unconnected-(DD1-Pad11)")
-			(pintype "input+no_connect")
+			(net "RSRV_1")
+			(pintype "input")
 			(uuid "4c034e4d-a767-4b77-bd36-24b094f73769")
 		)
 		(pad "BAT" thru_hole circle
@@ -38142,6 +38142,147 @@
 			)
 		)
 	)
+	(footprint "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
+		(layer "B.Cu")
+		(uuid "9d868796-0cce-49b2-ae92-2975d6f1dfc6")
+		(at 153.05 78.1)
+		(descr "Resistor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal with elongated pad for handsoldering. (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
+		(tags "resistor handsolder")
+		(property "Reference" "R91"
+			(at 0 1.65 0)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "6768000b-f20c-420c-8fce-c383b1c96884")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Value" "1k"
+			(at 0 -1.65 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "68c74f48-a750-45dd-b119-9853c58e433c")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "eceadb93-6861-4d15-afb6-d690d013a6cb")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "7db7c78b-1a95-45fe-8eb6-1ae6b2977035")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property ki_fp_filters "R_*")
+		(path "/96bbde8d-4e27-4735-a4e9-6dd0647bff6f")
+		(sheetname "/MCU ESP32/")
+		(sheetfile "mcu_esp32.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start -0.227064 -0.735)
+			(end 0.227064 -0.735)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "B.SilkS")
+			(uuid "14059284-ae82-41f5-919c-f3e5c67c43ee")
+		)
+		(fp_line
+			(start -0.227064 0.735)
+			(end 0.227064 0.735)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "B.SilkS")
+			(uuid "40975493-2faf-4d50-be32-ef2e890ac2a3")
+		)
+		(fp_rect
+			(start -1.85 0.95)
+			(end 1.85 -0.95)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.CrtYd")
+			(uuid "89104ff7-2437-4ef1-92d1-abaaa7770cab")
+		)
+		(fp_rect
+			(start -1 0.625)
+			(end 1 -0.625)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.Fab")
+			(uuid "c8b471d3-42c2-4b35-bc0d-1784ed9b4f8a")
+		)
+		(pad "1" smd roundrect
+			(at -1 0)
+			(size 1.2 1.4)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(roundrect_rratio 0.208333)
+			(net "unconnected-(R91-Pad1)")
+			(pintype "passive+no_connect")
+			(uuid "aae3296a-68c2-4ee5-9981-21db6d1e9e69")
+		)
+		(pad "2" smd roundrect
+			(at 1 0)
+			(size 1.2 1.4)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(roundrect_rratio 0.208333)
+			(net "RSRV_1")
+			(pintype "passive")
+			(uuid "292991ae-30d9-4865-9956-4ae1e102c471")
+		)
+		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
 	(footprint "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
 		(layer "B.Cu")
 		(uuid "9d99ed07-4c4a-4ecf-818d-4fd1b5cc55cd")
@@ -38981,6 +39122,147 @@
 			(net "+3.3 VDD")
 			(pintype "passive")
 			(uuid "5cc855d1-f8c6-4432-91a7-d5dd1bc3f7fd")
+		)
+		(embedded_fonts no)
+		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+	)
+	(footprint "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
+		(layer "B.Cu")
+		(uuid "b02034e7-2ae0-41b3-bc89-4b88524b5f69")
+		(at 143.5 70.4 180)
+		(descr "Resistor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal with elongated pad for handsoldering. (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
+		(tags "resistor handsolder")
+		(property "Reference" "R90"
+			(at 0 1.65 0)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "4805041e-084f-4a9b-8190-d81c7fc9d955")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Value" "1k"
+			(at 0 -1.65 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "3c91aa87-15e8-4318-8798-46738a08b0e3")
+			(effects
+				(font
+					(size 1 1)
+					(thickness 0.15)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "62cf4e44-35d2-46eb-9229-c5505d7f3f4a")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(layer "B.Fab")
+			(hide yes)
+			(uuid "85a83e33-c22d-4f8f-b82d-e919f3bbb3e1")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify mirror)
+			)
+		)
+		(property ki_fp_filters "R_*")
+		(path "/2970885b-b78e-41af-9cd7-b620d312100d")
+		(sheetname "/MCU ESP32/")
+		(sheetfile "mcu_esp32.kicad_sch")
+		(units
+			(unit
+				(name "A")
+				(pins "1" "2")
+			)
+		)
+		(attr smd)
+		(duplicate_pad_numbers_are_jumpers no)
+		(fp_line
+			(start -0.227064 0.735)
+			(end 0.227064 0.735)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "B.SilkS")
+			(uuid "a80d0267-eaf0-483f-8564-990db80a2882")
+		)
+		(fp_line
+			(start -0.227064 -0.735)
+			(end 0.227064 -0.735)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "B.SilkS")
+			(uuid "207b5b0f-b30e-407f-ab0a-df5a03bd31df")
+		)
+		(fp_rect
+			(start -1.85 0.95)
+			(end 1.85 -0.95)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.CrtYd")
+			(uuid "dc3d8fca-0298-4a60-8dc5-729d8e1985fc")
+		)
+		(fp_rect
+			(start -1 0.625)
+			(end 1 -0.625)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.Fab")
+			(uuid "895224c2-7001-4324-a544-f348bf945e12")
+		)
+		(pad "1" smd roundrect
+			(at -1 0 180)
+			(size 1.2 1.4)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(roundrect_rratio 0.208333)
+			(net "unconnected-(R90-Pad1)")
+			(pintype "passive+no_connect")
+			(uuid "6618b3bf-6a31-4f7b-b625-274ad58f3203")
+		)
+		(pad "2" smd roundrect
+			(at 1 0 180)
+			(size 1.2 1.4)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(roundrect_rratio 0.208333)
+			(net "RSRV_0")
+			(pintype "passive")
+			(uuid "9a70e4a1-37e5-4695-9e4b-56a5582261c0")
 		)
 		(embedded_fonts no)
 		(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
@@ -60199,6 +60481,38 @@
 		(layer "B.Cu")
 		(net "Net-(D5-A)")
 		(uuid "b77f5a57-21d2-4580-8327-de8433980667")
+	)
+	(segment
+		(start 138.8022 70.4)
+		(end 138.802 70.3998)
+		(width 0.2)
+		(layer "B.Cu")
+		(net "RSRV_0")
+		(uuid "5d640a65-a162-4a4a-93c3-7337e4f1418f")
+	)
+	(segment
+		(start 142.5 70.4)
+		(end 138.8022 70.4)
+		(width 0.2)
+		(layer "B.Cu")
+		(net "RSRV_0")
+		(uuid "62143799-b2f5-4225-a8af-82102bcedb4d")
+	)
+	(segment
+		(start 156.5018 78.1)
+		(end 156.582 78.0198)
+		(width 0.2)
+		(layer "B.Cu")
+		(net "RSRV_1")
+		(uuid "62fa6d74-5dc1-4117-9494-baeae34763bc")
+	)
+	(segment
+		(start 154.05 78.1)
+		(end 156.5018 78.1)
+		(width 0.2)
+		(layer "B.Cu")
+		(net "RSRV_1")
+		(uuid "e642ce14-9f58-4fc8-a465-d89fff9db2dc")
 	)
 	(zone
 		(net "+3.3 VDDA")
