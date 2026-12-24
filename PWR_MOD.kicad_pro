@@ -761,7 +761,7 @@
         "uuid": "36c4ce45-906a-47f8-8f3a-15d713e8932a"
       }
     ],
-    "used_designators": "L1-3,D1-6,D8-11,nRST_STM32,#PWR1-17,PWR_DC1,C1-32,C34-60,R1-111,J1-9,J11,BAT1,U1-22,Y1-2,18b20,DD1,DHT22,pH1,SSD1306,EN_ESP32,Q1-7,RST_ESP32,DC::DC1,GAIN1-2,A1-2",
+    "used_designators": "L1-3,D1-6,D8-11,nRST_STM32,#PWR1-17,PWR_DC1,C1-60,R1-111,J1-11,BAT1,U1-22,Y1-2,18b20,DD1,DHT22,pH1,SSD1306,EN_ESP32,Q1-7,RST_ESP32,DC::DC1,GAIN1-2,A1-2",
     "variants": []
   },
   "sheets": [
