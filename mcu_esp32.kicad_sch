@@ -3964,10 +3964,6 @@
 		(uuid "e5d33628-275b-4625-8aa4-5b575b94b134")
 	)
 	(no_connect
-		(at 129.54 124.46)
-		(uuid "e64501a1-3f80-47ba-b551-a9f5d3638582")
-	)
-	(no_connect
 		(at 64.77 67.31)
 		(uuid "ebe16a7b-4d0f-46fb-8bd2-8ec3a25fc70a")
 	)
@@ -4900,6 +4896,16 @@
 			(type default)
 		)
 		(uuid "a0d7b8c9-0979-41ca-85aa-39de5cd6abfe")
+	)
+	(wire
+		(pts
+			(xy 120.65 124.46) (xy 129.54 124.46)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a5c258f8-d425-4b6d-b423-6b0c86956fda")
 	)
 	(wire
 		(pts
@@ -6012,6 +6018,30 @@
 					(size 1.27 1.27)
 				)
 				(justify left)
+			)
+		)
+	)
+	(global_label "IO0"
+		(shape input)
+		(at 120.65 124.46 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "6f7f07b7-f269-4625-8147-d35db684cf82")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 114.52 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
 			)
 		)
 	)

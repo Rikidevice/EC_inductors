@@ -7324,28 +7324,28 @@
 			)
 		)
 		(pin "6"
-			(uuid "2682d9c3-3636-4f20-8ca9-b155dace4a9e")
+			(uuid "2682d9c3-3636-4f20-8ca9-b155dace4a9f")
 		)
 		(pin "7"
-			(uuid "582f564a-ed5a-403c-b374-3ac1c0573421")
+			(uuid "582f564a-ed5a-403c-b374-3ac1c0573422")
 		)
 		(pin "3"
-			(uuid "5940d195-a1a2-474b-9716-972c3200c4a0")
+			(uuid "5940d195-a1a2-474b-9716-972c3200c4a1")
 		)
 		(pin "4"
-			(uuid "b8cc7659-26e9-4303-bf72-b228f4b16233")
+			(uuid "b8cc7659-26e9-4303-bf72-b228f4b16234")
 		)
 		(pin "8"
-			(uuid "44cf7c97-f4f7-43ba-9004-c9785507d5d0")
+			(uuid "44cf7c97-f4f7-43ba-9004-c9785507d5d1")
 		)
 		(pin "5"
-			(uuid "f74fdf72-e660-4e74-bde5-9afc08fa48fc")
+			(uuid "f74fdf72-e660-4e74-bde5-9afc08fa48fd")
 		)
 		(pin "2"
-			(uuid "6635b693-c048-4f12-8319-0737d6b43674")
+			(uuid "6635b693-c048-4f12-8319-0737d6b43675")
 		)
 		(pin "1"
-			(uuid "777a59fa-6989-44a3-b7ef-568a5a5080ad")
+			(uuid "777a59fa-6989-44a3-b7ef-568a5a5080ae")
 		)
 		(instances
 			(project "PWR_MOD"
@@ -7832,28 +7832,28 @@
 			)
 		)
 		(pin "6"
-			(uuid "2682d9c3-3636-4f20-8ca9-b155dace4a9e")
+			(uuid "2682d9c3-3636-4f20-8ca9-b155dace4aa0")
 		)
 		(pin "7"
-			(uuid "582f564a-ed5a-403c-b374-3ac1c0573421")
+			(uuid "582f564a-ed5a-403c-b374-3ac1c0573423")
 		)
 		(pin "3"
-			(uuid "5940d195-a1a2-474b-9716-972c3200c4a0")
+			(uuid "5940d195-a1a2-474b-9716-972c3200c4a2")
 		)
 		(pin "4"
-			(uuid "b8cc7659-26e9-4303-bf72-b228f4b16233")
+			(uuid "b8cc7659-26e9-4303-bf72-b228f4b16235")
 		)
 		(pin "8"
-			(uuid "44cf7c97-f4f7-43ba-9004-c9785507d5d0")
+			(uuid "44cf7c97-f4f7-43ba-9004-c9785507d5d2")
 		)
 		(pin "5"
-			(uuid "f74fdf72-e660-4e74-bde5-9afc08fa48fc")
+			(uuid "f74fdf72-e660-4e74-bde5-9afc08fa48fe")
 		)
 		(pin "2"
-			(uuid "6635b693-c048-4f12-8319-0737d6b43674")
+			(uuid "6635b693-c048-4f12-8319-0737d6b43676")
 		)
 		(pin "1"
-			(uuid "777a59fa-6989-44a3-b7ef-568a5a5080ad")
+			(uuid "777a59fa-6989-44a3-b7ef-568a5a5080af")
 		)
 		(instances
 			(project "PWR_MOD"
