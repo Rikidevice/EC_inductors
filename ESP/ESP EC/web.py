@@ -1,12 +1,14 @@
-# web.py — простой HTTP-сервер: live-значения, калибровка, настройки
+# web.py — простой HTTP-сервер: live-значения, калибровка, настройки, потоковое скачивание data.csv
 import socket
 import json
+import os
 from hw_setup import ip_addr
 from calib import load_calib, save_calib
 from settings import load_settings, save_settings
 
 PORT = 8080
 HOST = "0.0.0.0"
+LOG_FILE = "/sd/data.csv"
 
 STATE = {
     "temp_ds": None, "temp_dht": None, "hum_dht": None,
@@ -211,6 +213,7 @@ def _html(data, state, cfg):
     h.append("<a href='/raw'>calib json</a>")
     h.append("<a href='/state'>state json</a>")
     h.append("<a href='/settings.json'>settings json</a>")
+    h.append("<a href='/data.csv'>download data.csv</a>")
     h.append("<span>IP: %s</span>" % (s.get("ip") or "-"))
     h.append("</div>")
 
@@ -253,15 +256,73 @@ def _parse_form_str(body):
     return data
 
 
-def _send(cl, status, ctype, payload):
+def _send(cl, status, ctype, payload, extra_headers=None):
     if isinstance(payload, str):
         payload = payload.encode()
-    hdr = "HTTP/1.1 %s\r\nContent-Type: %s\r\nContent-Length: %d\r\nConnection: close\r\n\r\n" % (status, ctype, len(payload))
+    hdr = "HTTP/1.1 %s\r\nContent-Type: %s\r\nContent-Length: %d\r\nConnection: close\r\n" % (status, ctype, len(payload))
+    if extra_headers:
+        for k, v in extra_headers.items():
+            hdr += "%s: %s\r\n" % (k, v)
+    hdr += "\r\n"
     try:
         cl.send(hdr.encode())
         cl.send(payload)
     except Exception:
         pass
+
+
+def _serve_data_csv(cl):
+    """Отдаёт /sd/data.csv как вложение потоково (по 4 КБ), без загрузки всего файла в RAM."""
+    try:
+        f = open(LOG_FILE, "rb")
+    except OSError as e:
+        try:
+            entries = os.listdir("/sd")
+            msg = "data.csv not found on SD. Files on /sd: %s" % (
+                ", ".join(entries) if entries else "(empty)")
+        except Exception as e2:
+            msg = "SD card not mounted or not accessible: %s" % e2
+        print("[web]", msg)
+        _send(cl, "404 Not Found", "text/plain; charset=utf-8", msg)
+        return
+    except Exception as e:
+        print("[web] data.csv error:", e)
+        _send(cl, "500 Error", "text/plain; charset=utf-8", str(e))
+        return
+
+    try:
+        # узнаём размер файла
+        f.seek(0, 2)          # в конец
+        size = f.tell()
+        f.seek(0)
+
+        hdr = (
+            "HTTP/1.1 200 OK\r\n"
+            "Content-Type: text/csv; charset=utf-8\r\n"
+            "Content-Length: %d\r\n"
+            "Content-Disposition: attachment; filename=\"data.csv\"\r\n"
+            "Cache-Control: no-store\r\n"
+            "Connection: close\r\n"
+            "\r\n" % size
+        )
+        cl.send(hdr.encode())
+
+        sent = 0
+        CHUNK = 4096
+        while True:
+            buf = f.read(CHUNK)
+            if not buf:
+                break
+            cl.send(buf)
+            sent += len(buf)
+        print("[web] sent data.csv, %d bytes (streamed)" % sent)
+    except Exception as e:
+        print("[web] data.csv stream error:", e)
+    finally:
+        try:
+            f.close()
+        except Exception:
+            pass
 
 
 def serve(port=PORT):
@@ -364,6 +425,8 @@ def serve(port=PORT):
                 _send(cl, "200 OK", "application/json", json.dumps(STATE))
             elif path == "/settings.json":
                 _send(cl, "200 OK", "application/json", json.dumps(load_settings()))
+            elif path == "/data.csv":
+                _serve_data_csv(cl)
             else:
                 _send(cl, "200 OK", "text/html; charset=utf-8",
                       _html(load_calib(), STATE, load_settings()))

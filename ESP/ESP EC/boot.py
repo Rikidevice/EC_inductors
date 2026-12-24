@@ -7,6 +7,8 @@ from calib import load_calib, save_calib
 import web
 import network
 import machine
+import logger
+time.sleep_ms(3000)
 
 sensor_dht22 = dht.DHT22(Pin(8))
 
@@ -14,6 +16,8 @@ calib = load_calib()
 calib_last_check = time.ticks_ms()
 CALIB_RECHECK_MS = 300000
 T0 = time.ticks_ms()
+
+logger.init()
 
 RECONNECT_MS = 30 * 60 * 1000          # 30 минут
 reconnect_last = time.ticks_ms()
@@ -32,7 +36,7 @@ except Exception as e:
     wdt = None
 
 web.start_in_thread(8080)
-
+time.sleep_ms(3000)
 while True:
     if wdt:
         wdt.feed()
@@ -186,6 +190,19 @@ while True:
         "uptime": time.ticks_diff(time.ticks_ms(), T0) / 1000.0,
         "ts": time.time() if hasattr(time, "time") else 0,
     })
+
+    # ---- логирование в /sd/data.csv ----
+    try:
+        ip_for_log = sta.ifconfig()[0] if sta.isconnected() else ip_addr
+        logger.log_row(
+            uptime_s=time.ticks_diff(time.ticks_ms(), T0) / 1000.0,
+            temp_ds=temp, temp_dht=tempDHT22, hum_dht=humDHT22,
+            ph_adc=ph_raw, ph_v=ph_val, ph=ph,
+            res=res_val, ec=EC, tds=TDS,
+            freq=freq_ind, ip=ip_for_log,
+        )
+    except Exception as e:
+        print("[log] error:", e)
 
     # ---- кнопка анти-фриз ----
     if button.value() == 0:
